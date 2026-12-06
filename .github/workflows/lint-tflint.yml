@@ -1,0 +1,30 @@
+name: TFLint
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Terraform root directory
+        type: string
+        required: false
+        default: .
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - uses: terraform-linters/setup-tflint@v4
+      - name: Lint Terraform roots
+        env:
+          TF_ROOT: ${{ inputs.working_directory }}
+        run: ./scripts/lint-tflint.sh "${TF_ROOT:-.}"

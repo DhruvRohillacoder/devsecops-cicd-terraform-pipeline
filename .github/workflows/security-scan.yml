@@ -1,0 +1,29 @@
+name: Terraform Security Scan
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Directory to scan
+        type: string
+        required: false
+        default: .
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan IaC configuration
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: ${{ inputs.working_directory }}
+          severity: HIGH,CRITICAL
+          exit-code: "1"

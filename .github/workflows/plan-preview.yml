@@ -1,0 +1,27 @@
+name: Terraform Plan Preview
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Terraform root directory
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Initialize without a backend
+        working-directory: ${{ inputs.working_directory }}
+        run: terraform init -backend=false -input=false
+      - name: Preview changes
+        working-directory: ${{ inputs.working_directory }}
+        run: terraform plan -input=false -lock=false -refresh=false

@@ -1,0 +1,29 @@
+name: Terraform Validate
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: Terraform root directory
+        type: string
+        required: false
+        default: .
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Format and validate Terraform roots
+        env:
+          TF_ROOT: ${{ inputs.working_directory }}
+        run: ./scripts/validate-terraform.sh "${TF_ROOT:-.}"
