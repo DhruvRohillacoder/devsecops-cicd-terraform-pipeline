@@ -1,0 +1,28 @@
+name: Helper Script Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  helpers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+      - name: Check shell syntax
+        run: |
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
+      - name: Test Terraform helper scripts
+        run: bash scripts/test-helper-scripts.sh
