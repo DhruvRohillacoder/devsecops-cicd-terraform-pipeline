@@ -31,6 +31,7 @@ flowchart LR
 │       └── validate.yml
 └── scripts
     ├── lint-tflint.sh
+    ├── scan-terraform-security.sh
     └── validate-terraform.sh
 ```
 
@@ -41,7 +42,12 @@ Prerequisites: Terraform >= 1.6, TFLint, and Trivy for local execution. Each wor
 ```bash
 ./scripts/validate-terraform.sh .
 ./scripts/lint-tflint.sh .
+./scripts/scan-terraform-security.sh .
 ```
+
+`scan-terraform-security.sh` requires Trivy on `PATH`. It scans Terraform
+configuration for HIGH and CRITICAL misconfigurations, matching the CI security
+workflow; it does not initialize Terraform or require cloud credentials.
 
 Call the validation workflow from a consumer workflow:
 
